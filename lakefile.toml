@@ -1,0 +1,21 @@
+name = "halperin"
+defaultTargets = ["Halperin", "Challenge", "Solution"]
+
+# Exact commit. The Challenge imports only Mathlib.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# Auxiliary results for the generalized Halperin degree bounds.
+[[lean_lib]]
+name = "Halperin"
+globs = ["Halperin.+"]
+
+# Statement only (imports Mathlib only).
+[[lean_lib]]
+name = "Challenge"
+
+# The proved theorem, under the same name and type as in Challenge.
+[[lean_lib]]
+name = "Solution"

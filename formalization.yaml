@@ -1,0 +1,240 @@
+version: v0.4
+project:
+  name: Sharp degree bounds for negative-weight derivations of graded Artinian algebras
+  description: The optimal generalized Halperin conjecture of Chen and Yau, the refinements by distinct
+    relation degrees, shift and gcd, and the optimality examples and exceptional cases. The coefficient
+    field has characteristic zero for the vanishing results.
+  authors:
+  - David Ganz
+  responsible_maintainers:
+  - David Ganz
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.AC
+  - math.AT
+  msc2020:
+  - 13N15
+  - 13A02
+  - 13H10
+sources:
+- title: 'Sharp degree bounds for negative-weight derivations of graded Artinian algebras: a proof of
+    the optimal generalized Halperin conjecture'
+  authors:
+  - David Ganz
+  type: paper
+  id: hexagon:2612.04004
+  location: Version 2, Theorems A and B, optimality in Theorem D
+  relationship: formalizes
+  author_endorsement: participated
+  note: The author selected the targets and directed this formalization. The source manuscript discloses
+    AI assistance. No claim of independent peer review is made.
+- title: 'On nonexistence of negative weight derivations on moduli algebras: Yau''s conjecture'
+  authors:
+  - B. Chen
+  - S. S.-T. Yau
+  type: paper
+  id: doi:10.4213/sm10201e
+  location: Sb. Math. 217 (2026), 105–128, Conjecture 1.7 and Example 1.8
+  relationship: background
+  author_endorsement: not-contacted
+  note: Poses the optimal generalized conjecture and gives the original sharp family for shift one.
+- title: The Halperin Conjecture and Negative Derivations of Weighted Artinian Complete Intersection
+    Algebras
+  authors:
+  - Guorui Ma
+  type: paper
+  id: arxiv:2612.21004
+  relationship: background
+  author_endorsement: not-contacted
+  note: Overlapping complete intersection case. No theorem of this work is used as a premise.
+related_formalizations:
+- id: https://github.com/leanprover-community/mathlib4
+  relationship: builds-on
+  note: Weighted homogeneous components, polynomial derivations, Artinian modules and Krull's height
+    theorem.
+status:
+  scope: Theorems A and B, exact attainment with two variables, distinct-degree attainment in every
+    dimension at least two, and vanishing with at most two relations or all weights equal. The solution
+    includes the weight criterion and the comparison of degree sets. No claim is made here about the
+    topology of fibrations, general complete intersection vanishing, or the rest of the paper. Proof
+    placeholders occur only in the separate Challenge file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: Halperin.weightCriterion
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Halperin.intrinsicDegrees
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Halperin.initialDegree
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Halperin.theoremBWeight
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Halperin.theoremBGcd
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Halperin.theoremA
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Halperin.atMostTwo
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Halperin.equalWeights
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Halperin.optimality
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Halperin.optimalityAll
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Halperin.optimalityGcd
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: OpenAI Codex
+    tool_setup: Four coordinated workers wrote and checked the Lean proofs from the manuscript. Local
+      Lean compilation, source and library searches, axiom inspection and Comparator export checks were
+      used. The human author selected the problem and scope.
+    prompting_notes: Formalize Theorems A and B and optimality, reusing existing libraries.
+  notes: The Lean code, packaging and initial review were produced by AI agents.
+fidelity:
+  divergences: The Lean bounds use any finite homogeneous generating family and any upper bound W. Taking
+    an irredundant family gives the intrinsic degree set. The proof uses the last nonzero derivative
+    iterate instead of the degree of the exponential. Natural subtraction truncates at zero. For s greater
+    than W the degree test asks only for positive degrees. Optimality is split into inequalities and
+    existence theorems with explicit parameters. The ideal generators in the existence proofs are monomials
+    but monomiality is not a separate conclusion. All index types and fields live in Type 0.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Agent review compared the statement file with the source and checked the axioms of each solution
+    target. No independent human review of the Lean code is claimed.
+alignment:
+  namespace: Halperin
+  statements:
+  - source: Ganz, Hexagon 2612.04004v2, Definition of negative weight
+    lean: Halperin.weightCriterion
+    module: Solution
+    status: proved
+    note: Equivalence between the variable test and the action on all homogeneous pieces.
+  - source: Ganz, Hexagon 2612.04004v2, Generator invariants
+    lean: Halperin.intrinsicDegrees
+    module: Solution
+    status: proved
+    note: Every irredundant homogeneous family has its degree set contained in every homogeneous presentation
+      of the ideal.
+  - source: Ganz, Hexagon 2612.04004v2, Initial degree
+    lean: Halperin.initialDegree
+    module: Solution
+    status: proved
+    note: A nonzero homogeneous ideal element has degree at least the smallest generator degree.
+  - source: Ganz, Hexagon 2612.04004v2, Theorem B (1)
+    lean: Halperin.theoremBWeight
+    module: Solution
+    status: proved
+    note: Vanishing for a fixed positive shift using the count of distinct degrees.
+  - source: Ganz, Hexagon 2612.04004v2, Theorem B (2)
+    lean: Halperin.theoremBGcd
+    module: Solution
+    status: proved
+    note: Uniform vanishing using the gcd of the weights.
+  - source: Ganz, Hexagon 2612.04004v2, Theorem A
+    lean: Halperin.theoremA
+    module: Solution
+    status: proved
+    note: Chen and Yau, Conjecture 1.7, with the bound in terms of the number of displayed relations.
+  - source: Ganz, Hexagon 2612.04004v2, Theorem D (2)
+    lean: Halperin.atMostTwo
+    module: Solution
+    status: proved
+    note: Vanishing with at most two nonzero homogeneous relations.
+  - source: Ganz, Hexagon 2612.04004v2, Theorem D (2)
+    lean: Halperin.equalWeights
+    module: Solution
+    status: proved
+    note: Vanishing with equal positive weights and relations of positive degree.
+  - source: Ganz, Hexagon 2612.04004v2, Theorem D (1, 3)
+    lean: Halperin.optimality
+    module: Solution
+    status: proved
+    note: Two variables and exactly r + 1 irredundant relations.
+  - source: Ganz, Hexagon 2612.04004v2, Theorem D (1)
+    lean: Halperin.optimalityAll
+    module: Solution
+    status: proved
+    note: Extra variables preserve the distinct degree count and the extreme degrees.
+  - source: Ganz, Hexagon 2612.04004v2, Theorem D (1, 3)
+    lean: Halperin.optimalityGcd
+    module: Solution
+    status: proved
+    note: Equality at shift g for every positive divisor g of W smaller than W, including g = 1.
+acknowledgements: Chen and Yau for the conjecture and sharp family, and the Lean and Mathlib communities.

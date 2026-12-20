@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Halperin.weightCriterion",
+    "Halperin.intrinsicDegrees",
+    "Halperin.initialDegree",
+    "Halperin.theoremBWeight",
+    "Halperin.theoremBGcd",
+    "Halperin.theoremA",
+    "Halperin.atMostTwo",
+    "Halperin.equalWeights",
+    "Halperin.optimality",
+    "Halperin.optimalityAll",
+    "Halperin.optimalityGcd"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
